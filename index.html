@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IL² — Banking &amp; Lending Readiness | Know Why the Loan Was Given</title>
-<meta name="description" content="When your AI approves or denies a loan, IL² records why — in a tamper-evident ledger a reviewer can check offline. Know why the loan was given, and prove it.">
+<title>IL² — Banking &amp; Lending Readiness | If the AI Record Is Changed, the Proof Fails</title>
+<meta name="description" content="IL² enforces declared controls at the AI boundary and creates cryptographically verifiable evidence that exposes alteration, deletion, reordering, and declared-boundary gaps when the evidence is checked. If the AI record is changed, the proof fails.">
 <meta name="keywords" content="banking AI governance, AI lending, credit decision evidence, loan decision audit, AI credit scoring, Annex III, DORA, AI audit trail, tamper-evident ledger, IL²">
 <meta name="author" content="David Daniels, Infinite Loop Living Intelligence (IL²)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="IL² — Know Why the Loan Was Given, and Prove It">
-<meta property="og:description" content="When your AI approves or denies a loan, IL² records why — in a tamper-evident ledger a reviewer can check offline.">
+<meta property="og:title" content="IL² — If the AI Record Is Changed, the Proof Fails">
+<meta property="og:description" content="IL² creates a cryptographically linked record of how a governed AI interaction was handled. If the evidence is altered, deleted, reordered, or substituted, the supplied bundle is designed to fail offline verification.">
 <meta property="og:url" content="https://mysterysmaster16.github.io/il2-banking-readiness/">
 <meta property="og:image" content="https://mysterysmaster16.github.io/il2-banking-readiness/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IL² — Banking &amp; Lending Readiness">
-<meta name="twitter:description" content="Know why the loan was given — and prove it. A tamper-evident record of every AI credit decision.">
+<meta name="twitter:description" content="If the AI record is changed, the proof fails. IL² creates cryptographically verifiable evidence of how a governed AI interaction was handled.">
 <meta name="twitter:image" content="https://mysterysmaster16.github.io/il2-banking-readiness/og-image.jpg">
 <script type="application/ld+json">
 {
@@ -32,8 +32,14 @@
   DESIGN: half bank website, half tech website (David, 2026-12-03).
   Bank half: light, clean, professional — white/deep-navy frame, restrained gold accents.
   Tech half: dark sections (.dark) for How It Works and the certificate — the IL² dark tech feel.
-  COPY: first-draft wording only. Each section below is marked so copy can be swapped
-  in section by section when David's wording additions arrive. Do not treat as final.
+  COPY: revised 2026-12-03 from the legal-AI site review (paste 6) and tamper-evidence
+  hero (paste 7) in banking_wording_ai_draft_2026-12-03.md, approved by David
+  2026-12-03 ~03:10 EST ("Go with your recommendations"). Locked wording kept:
+  "minimal deterministic gate latency (milliseconds)" and "Scope breaches are
+  never exemptable and never consume grace" — the legal AI's softening of both
+  was explicitly NOT adopted. Hero: "If the AI record is changed, the proof
+  fails." — the supporting line directly beneath it is part of the hero and
+  must never be used alone in sales copy without it.
 -->
 <style>
   * { box-sizing: border-box; }
@@ -107,6 +113,7 @@
     <a class="link" href="#problem">The problem</a>
     <a class="link" href="#works">How it works</a>
     <a class="link" href="#certificate">Certificate</a>
+    <a class="link" href="#technical">Technical</a>
     <a class="link" href="#limits">Limits</a>
     <a class="cta" href="#packet">Get the Proof Packet</a>
   </div>
@@ -118,8 +125,13 @@
     <img class="banner" src="hero.jpg" alt="A bank vault door opening onto a glowing chain of sealed ledger blocks, with a loan decision record at its centre">
     <div style="height:32px"></div>
     <div class="eyebrow">Banking &amp; lending — AI credit decisions</div>
-    <h1>Know why the loan was given — and prove it.</h1>
-    <p class="lede">Your AI approved the loan. Or denied it. A month later — or a year later, in front of a regulator, an auditor, or a court — someone asks why. IL² is the tamper-evident record of the decision: what the model was allowed to do, what it actually did, and why. Not a claim. A record a reviewer can check offline, without taking anyone's word for it.</p>
+    <h1>If the AI record is changed, the proof fails.</h1>
+    <p class="lede">IL² enforces declared controls at the AI boundary and creates cryptographically verifiable evidence that exposes alteration, deletion, reordering, and declared-boundary gaps when the evidence is checked.</p>
+    <p>IL² does not merely record what an AI system claims it did. It creates evidence that is designed to expose alteration, deletion, reordering, and unaccounted gaps when independently verified.</p>
+    <p>IL² creates a cryptographically linked record of how a governed AI interaction was handled. If the evidence is altered, deleted, reordered, or substituted after creation, the supplied bundle is designed to fail offline verification when the relevant checks are run.</p>
+    <p>Banks already maintain model inventories, validation reports, loan records, security logs, and audit systems. IL² adds an enforcement-sidecar that binds the declared policy, model interaction, control results, decision, human override, failure handling, and evidence sequence into a cryptographically verifiable record.</p>
+    <p>The record may be attacked or altered, but an altered record is designed to fail verification rather than pass as authentic. Buyers and reviewers can check the supplied evidence package offline, without relying solely on the vendor's system or explanation.</p>
+    <p>IL² does not prove that a loan decision was correct or make a lending system legally compliant. It provides scoped technical evidence of how the governed interaction was handled and whether the evidence remained intact.</p>
     <div class="boundary">
       <p><strong>Scope:</strong> IL² records what the governed system recorded, which controls were exercised, how the system handled failure and recovery, and whether the evidence was altered afterward. It does not determine a loan outcome, decide legal liability, or make a lending decision compliant — compliance is a legal determination per jurisdiction and use case.</p>
     </div>
@@ -132,8 +144,9 @@
 <section id="clock" style="padding-top:0">
   <div class="wrap">
     <div class="card" style="background:#0f2a4a;border-color:#1e3a5f">
-      <h3 style="margin-top:0;color:#fbbf24">The clock: credit scoring is high-risk, and the obligations land 2 December 2027</h3>
-      <p style="color:#dbeafe">Credit scoring is Annex III high-risk under the EU AI Act. Under the Digital Omnibus delay, stand-alone high-risk obligations move to 2 December 2027 (product-embedded systems to 2 August 2028). That is a window, not a reprieve: the habit of keeping a verifiable decision record takes time to build, and a bank that starts gathering evidence now is the one that can show its work when the date arrives. The same ledger maps to DORA ICT third-party and incident requirements — that mapping is a description of the record, not legal advice.</p>
+      <h3 style="margin-top:0;color:#fbbf24">The clock: credit-scoring AI obligations land 2 December 2027</h3>
+      <p style="color:#dbeafe">Certain AI systems used to evaluate the creditworthiness of natural persons or establish their credit score are classified as high-risk under Annex III of the EU AI Act, subject to the Act's classification rules and applicable exceptions. Under the Digital Omnibus delay, stand-alone high-risk obligations move to 2 December 2027 (product-embedded systems to 2 August 2028) — dates current as of this page's publication date; applicable dates and implementation details should be confirmed for the specific system and use case. That is a window, not a reprieve: the habit of keeping a verifiable decision record takes time to build, and a bank that starts gathering evidence now is the one that can show its work when the date arrives.</p>
+      <p style="color:#dbeafe">IL² does not make an AI system compliant with the EU AI Act. It can provide technical evidence relevant to governance, logging, human oversight, change control, incident review, and post-deployment monitoring within the declared boundary. The evidence model may support selected DORA-related ICT-risk, third-party oversight, incident-review, and continuity activities. Any DORA mapping must be assessed against the applicable entity, service, control, and jurisdiction; it is not a compliance determination.</p>
     </div>
   </div>
 </section>
@@ -142,10 +155,11 @@
 <section id="problem">
   <div class="wrap">
     <div class="eyebrow">The problem</div>
-    <h2>The AI decided. Nobody can prove why.</h2>
-    <p>A loan decision is made in milliseconds. The record of it is usually a log file the vendor controls, a slide deck, or nothing at all. When a regulator, an auditor, a borrower, or a court asks why this applicant got the loan and that one didn't, the bank has the model's word — and the model's word is exactly what is being questioned.</p>
+    <h2>The records exist — but they don't form one proof.</h2>
+    <p>A loan decision may be recorded in several places: the bank's loan-origination system, model-risk inventory, validation files, application logs, security monitoring platform, workflow records, and vendor documentation. The problem is that those records may not form one cryptographically linked runtime history showing which model, policy version, checks, decision, human action, and release event belonged to the same interaction.</p>
+    <p>When a regulator, auditor, borrower, or court asks how a decision was handled, the bank may have to reconcile records from several systems. IL² is designed to provide a scoped evidence chain that helps show what the governed boundary recorded, which controls were applied, how exceptions and failures were handled, and whether the evidence was altered afterward.</p>
     <div class="grid3">
-      <div class="card"><h3>The decision leaves no trail</h3><p>The approval or denial happens, the money moves or doesn't, and the reasoning behind it lives nowhere a reviewer can inspect.</p></div>
+      <div class="card"><h3>The records don't connect</h3><p>The loan-origination system, the model inventory, the logs, and the vendor documents each hold part of the story. None of them shows, on its own, which model, policy version, checks, decision, and release event belonged to the same interaction.</p></div>
       <div class="card"><h3>The record is the vendor's word</h3><p>An ordinary log can be edited, truncated, or rewritten without anyone knowing. A claim that the model behaved is not evidence that it did.</p></div>
       <div class="card"><h3>The explanation comes after the fact</h3><p>Reconstructed explanations are written after the decision, by the people who benefit from the answer. The record should be written by the decision itself, as it happens.</p></div>
     </div>
@@ -160,12 +174,14 @@
   <div class="wrap">
     <div class="eyebrow">How IL² works for a bank</div>
     <h2>The decision, governed and recorded as it happens.</h2>
+    <p>IL² is an enforcement-sidecar and cryptographically verifiable evidence layer for AI-assisted lending workflows. It sits between the bank's application and the model endpoint, applies the bank's declared policy at the interaction boundary, records the resulting control decisions, and commits tamper-evident evidence before governed output is released.</p>
+    <p>It does not replace the bank's model-risk program, validation process, loan system, internal audit function, legal review, or regulatory obligations. It gives those teams an additional technical record for a defined workflow, deployment, and test scope.</p>
     <div class="grid">
       <div class="card"><h3>Boundary sidecar proxy</h3><p>A lightweight inline policy-enforcing proxy sits between the bank's application and the model endpoint. It enforces tool-scope, roster, and shutoff gates before tokens reach the user, adding minimal deterministic gate latency (milliseconds). It is on the path and it enforces — not a shadow, and not a promise made after the fact.</p></div>
       <div class="card"><h3>Deterministic scope gate</h3><p>Default-deny: the model may only do what the signed scope pack allows. Widening scope requires a new signed pack. Scope breaches are never exemptable and never consume grace — a breach is recorded as a denial, not smoothed over.</p></div>
-      <div class="card"><h3>Streaming drift governor</h3><p>As the response streams, IL² measures semantic distance to the anchor and entropy from the logprobs. In plain terms: <strong style="color:#fff">FLAG</strong> — a grace period in which the governor steers output back toward the anchor; <strong style="color:#fff">TRIP</strong> — a hard reset on sustained drift; <strong style="color:#fff">DENY</strong> — the response is refused outright, for example on a scope breach or a quarantined session.</p></div>
-      <div class="card"><h3>Tamper-evident Merkle ledger</h3><p>Every decision is sealed into a hash-chained ledger. Denials are recorded. A human officer can override a decision, but only as a signed override leaf with a reason, a scope, and an expiry — and the certificate counts and discloses overrides. Signing keys live in an HSM or KMS, and timestamps are RFC 3161-anchored.</p></div>
-      <div class="card"><h3>Fleet layer &amp; quarantine</h3><p>Three of five fleet nodes must agree before a checkpoint envelope is accepted (3-of-5 gossip quorum). Merkle roots are gossiped between nodes; a divergent node is quarantined and its divergent tree is preserved for review, never silently overwritten.</p></div>
+      <div class="card"><h3>Streaming drift governor</h3><p>As the response streams, IL² checks the output against the declared anchor and the policy in force. In plain terms: <strong style="color:#fff">FLAG</strong> — a grace period in which the governor steers output back toward the anchor; <strong style="color:#fff">TRIP</strong> — a hard reset on sustained drift; <strong style="color:#fff">DENY</strong> — the response is refused outright, for example on a scope breach or a quarantined session.</p></div>
+      <div class="card"><h3>Tamper-evident Merkle ledger</h3><p>Every decision is sealed into a hash-chained ledger. Denials are recorded. A human officer can override a decision, but only as a signed override leaf with a reason, a scope, and an expiry — and the certificate counts and discloses overrides. Signing keys live in an HSM or KMS.</p></div>
+      <div class="card"><h3>Fleet layer &amp; quarantine</h3><p>More than one independent node checks the record before a checkpoint is accepted. A node whose record diverges is quarantined, and its divergent record is preserved for review — never silently overwritten.</p></div>
       <div class="card"><h3>Live capture, not post-hoc</h3><p>The record is written by the governed boundary as decisions happen — within the declared boundary. It helps reduce blind spots; it is not a claim of complete capture. What post-hoc checks cannot do is recreate a decision trail that was never recorded in the first place.</p></div>
     </div>
   </div>
@@ -176,10 +192,10 @@
   <div class="wrap">
     <div class="eyebrow">What you get</div>
     <h2>A signed IL² certificate — for a defined scope and test window.</h2>
-    <p>A signed IL² certificate covers the specified evidence package, the product and deployment identity, the policy scope in force at decision time, the test conditions, and the review period. It is not a regulatory certificate, a legal opinion, or a guarantee of claim outcome. It does not certify the model, prove the truth of recorded values, or prove unobservable model-internal behaviour.</p>
-    <p>Verifying a bundle offline is free — anyone can check whether the record is intact, using the public evaluation core and the offline verifier. What the signed certificate adds is independent review: IL² examines the evidence package against the declared scope and signs the result. A self-check shows the bundle wasn't altered; a signed IL² certificate shows an independent party reviewed it and stands behind the findings. That independent review is the paid service.</p>
+    <p>An IL² AI Controls Verification Certificate covers a defined evidence package, product and deployment identity, policy scope, test conditions, review period, verification results, and stated limitations. It is issued by IL². It is not a regulatory certificate, legal opinion, model-validation opinion, or guarantee of lending, claims, or underwriting outcomes. It does not certify the model, prove the truth of recorded values, or prove unobservable model-internal behaviour.</p>
+    <p>The evidence package can be checked offline using the public evaluation core and verifier. That self-check shows whether the supplied package satisfies the selected integrity and replay checks. A paid IL² review goes further: IL² defines or confirms the scope, reviews the product and configuration, evaluates the test evidence and limitations, and issues a signed certificate for that specific review. The certificate is issued by IL², while the underlying evidence is independently verifiable by the buyer or reviewer. That independent review is the paid service.</p>
     <div class="quote">
-      <p><strong>IL² does not guarantee that a loan decision was correct or that a claim will succeed. It gives risk, compliance, and claims teams a clearer technical record of what the governed system recorded, which controls were exercised, how the system handled failure and recovery, and whether the evidence was altered afterward.</strong></p>
+      <p><strong>IL² does not guarantee that a loan decision was correct or that a claim will succeed. It gives risk, compliance, and audit teams a clearer technical record of what the governed system recorded, which controls were exercised, how the system handled failure and recovery, and whether the evidence was altered afterward.</strong></p>
     </div>
   </div>
 </section>
@@ -189,9 +205,31 @@
   <div class="wrap">
     <div class="eyebrow">Who this is for</div>
     <h2>Risk officers and compliance teams read the same record.</h2>
+    <p>For banks, lenders, fintechs, AI vendors, model-risk teams, security teams, and audit functions that need to demonstrate how an AI-assisted workflow was governed in operation.</p>
     <div class="grid">
-      <div class="card"><h3>For risk officers</h3><p>You price and defend AI risk. The record shows which controls operated on each credit decision, how the system handled failure and recovery, and whether the evidence was altered afterward. That is the same record underwriting and claims teams use — one audit record, read by every team that needs it.</p></div>
-      <div class="card"><h3>For compliance teams</h3><p>Credit decisions sit under Annex III high-risk obligations, and the ledger maps to DORA ICT third-party and incident requirements — the mapping describes what the record contains, it is not legal advice and does not by itself make any deployment compliant. Retention, human oversight, and the scope pack in force at decision time are all in the record, so the answer to "why this loan" is a file you can hand over, not a meeting you have to schedule.</p></div>
+      <div class="card"><h3>For risk officers</h3><p>The record shows which controls operated on each credit decision, how the system handled failure and recovery, and whether the evidence was altered afterward. That is the same record underwriting and claims teams use — one audit record, read by every team that needs it.</p></div>
+      <div class="card"><h3>For compliance teams</h3><p>Certain AI systems used to evaluate creditworthiness are classified as high-risk under Annex III of the EU AI Act, subject to the Act's classification rules and applicable exceptions. The evidence model may support selected DORA-related ICT-risk, third-party oversight, incident-review, and continuity activities; any DORA mapping must be assessed against the applicable entity, service, control, and jurisdiction — it is not a compliance determination, and it does not by itself make any deployment compliant. Retention, human oversight, and the scope pack in force at decision time are all in the record, so the answer to "how this loan was handled" is a file you can hand over, not a meeting you have to schedule.</p></div>
+    </div>
+    <div class="quote">
+      <p><strong>IL² is especially relevant when a vendor must show an enterprise buyer that declared controls were not merely documented, but applied at runtime and supported by evidence that can be checked outside the vendor's own environment.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: technical architecture (dark tech) — the deep detail, below the commercial explanation -->
+<section id="technical" class="dark">
+  <div class="wrap">
+    <div class="eyebrow">Technical architecture</div>
+    <h2>How the evidence is built.</h2>
+    <p>The commercial sections above say what IL² does for a bank. This section says how the record is constructed, for the teams that will check it.</p>
+    <div class="grid">
+      <div class="card"><h3>How the governor measures drift</h3><p>As a response streams, IL² measures semantic distance to the anchor (cosine distance to the anchor embedding) and entropy from the logprobs (Shannon entropy of the model's token distribution). Drift beyond the declared boundary triggers FLAG (steer back toward the anchor during a grace period), TRIP (hard reset on sustained drift), or DENY (refusal, for example on a scope breach).</p></div>
+      <div class="card"><h3>The ledger</h3><p>Every decision is sealed into a hash-chained Merkle ledger: each leaf commits to the one before it, so a change anywhere in the chain breaks verification of everything after it. Signing keys live in an HSM or KMS, and timestamps are RFC 3161-anchored through a trusted timestamping authority.</p></div>
+      <div class="card"><h3>Fleet agreement</h3><p>Three of five fleet nodes must agree before a checkpoint envelope is accepted (3-of-5 gossip quorum). Merkle roots are gossiped between nodes; a divergent node is quarantined and its divergent tree is preserved for review, never silently overwritten.</p></div>
+      <div class="card"><h3>What the evidence package contains</h3><p>The bundle a reviewer checks offline carries the policy pack fingerprint, the model and deployment identity, the decision and override leaves, and the checkpoint roots. The offline verifier checks integrity, sequence, policy and control provenance, failure handling, and declared-boundary coverage — without the vendor's system.</p></div>
+    </div>
+    <div class="quote">
+      <p><strong>What "tamper-evident" means here.</strong> Tamper-resistant: alteration is difficult or controlled. Tamper-evident: alteration leaves evidence. Verification-failing: a modified bundle should not pass the defined checks. Not absolute: this applies within the declared capture boundary, evidence package, and verification procedure. The evidence can be altered — but an altered, deleted, reordered, or incomplete record is designed to fail verification rather than pass as an authentic record.</p>
     </div>
   </div>
 </section>
