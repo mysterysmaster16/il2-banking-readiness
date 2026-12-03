@@ -59,6 +59,10 @@
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
   section { padding: 56px 0; }
   h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; color: #0f2a4a; }
+  /* Hero headline: the single most prominent text on the page (David, 2026-12-03 ~03:18 EST).
+     Largest type, heaviest weight, high-contrast red. The supporting line (.lede)
+     directly beneath it is part of the hero — never use the headline alone. */
+  .hero h1 { font-size: 58px; line-height: 1.05; font-weight: 900; color: #991b1b; letter-spacing: -1px; }
   h2 { font-size: 28px; line-height: 1.25; margin: 0 0 14px; color: #0f2a4a; }
   h3 { font-size: 19px; margin: 0 0 8px; color: #0f2a4a; }
   p { margin: 0 0 14px; color: #475569; }
@@ -101,6 +105,7 @@
   .dark .quote p { color: #e2e8f0; }
   @media (max-width: 720px) {
     h1 { font-size: 30px; }
+    .hero h1 { font-size: 36px; }
     .grid, .grid3 { grid-template-columns: 1fr; }
     nav a.link, nav .coname { display: none; }
   }
@@ -156,6 +161,13 @@
   <div class="wrap">
     <div class="eyebrow">The problem</div>
     <h2>The records exist — but they don't form one proof.</h2>
+    <p>Banks already have logs, dashboards, model inventories, validation reports, and audit records. The gap is that many conventional records are not independently cryptographically verifiable and do not bind the complete runtime control sequence in one package. IL² adds that missing evidence layer: an enforcement-sidecar that commits a cryptographically linked record before governed output is released and allows the resulting package to be checked offline.</p>
+    <div class="quote">
+      <p><strong>Banks have logs that report what happened. IL² creates cryptographically verifiable evidence of what the governed boundary recorded.</strong></p>
+      <p style="margin-top:8px"><strong>A dashboard can be changed and still display a convincing answer. An IL² evidence bundle is designed so that a changed record fails verification.</strong></p>
+    </div>
+    <p>Many of those records are operational or administrative records: they can be edited, deleted, rewritten, exported, or changed through the systems and privileges that manage them. They may show what the organization currently reports, without independently proving that the runtime record is complete and unchanged from the moment the AI interaction occurred.</p>
+    <p>IL² adds a cryptographic evidence layer at the enforcement boundary. It links the policy in force, model interaction, control results, enforcement decision, human action, failure state, and sequence into a verifiable record. If the supplied evidence is altered, deleted, reordered, substituted, or incomplete, the applicable verification checks are designed to fail rather than accept it as an authentic record.</p>
     <p>A loan decision may be recorded in several places: the bank's loan-origination system, model-risk inventory, validation files, application logs, security monitoring platform, workflow records, and vendor documentation. The problem is that those records may not form one cryptographically linked runtime history showing which model, policy version, checks, decision, human action, and release event belonged to the same interaction.</p>
     <p>When a regulator, auditor, borrower, or court asks how a decision was handled, the bank may have to reconcile records from several systems. IL² is designed to provide a scoped evidence chain that helps show what the governed boundary recorded, which controls were applied, how exceptions and failures were handled, and whether the evidence was altered afterward.</p>
     <div class="grid3">
