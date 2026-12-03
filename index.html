@@ -234,9 +234,41 @@
     <div class="eyebrow">Technical architecture</div>
     <h2>How the evidence is built.</h2>
     <p>The commercial sections above say what IL² does for a bank. This section says how the record is constructed, for the teams that will check it.</p>
+    <h3>How IL² enforces policy</h3>
+    <p>IL² operates inline between the AI application and the model endpoint. It evaluates the interaction as it runs rather than relying only on a post-processing review.</p>
+    <h4>1. Observe the governed interaction</h4>
+    <p>IL² evaluates the request and the streamed response against the active policy pack. The policy identifies the approved scope, semantic anchor, drift boundaries, uncertainty limits, and escalation behavior.</p>
+    <h4>2. Measure drift and uncertainty</h4>
+    <p>As the response streams, IL² performs deterministic evaluations of the observed interaction under the active configuration:</p>
+    <ul>
+      <li><strong>Semantic distance</strong> from the declared anchor using cosine distance between embeddings;</li>
+      <li><strong>Token-level uncertainty</strong> using entropy derived from the model's log probabilities under Shannon information theory — the entropy bound that enforces the declared drift boundary;</li>
+      <li><strong>Policy and scope conditions</strong> defined by the active policy pack.</li>
+    </ul>
+    <p>These measurements are evaluated against the thresholds declared for that workflow.</p>
+    <h4>3. Apply the declared control</h4>
+    <p>The result is not merely reported after the fact. IL² applies the configured enforcement action:</p>
+    <ul>
+      <li><strong>FLAG:</strong> identifies emerging drift and enters the defined grace or steering period;</li>
+      <li><strong>TRIP:</strong> performs a hard reset when sustained drift crosses the escalation threshold;</li>
+      <li><strong>DENY:</strong> refuses the interaction when a declared scope or policy boundary is breached.</li>
+    </ul>
+    <p>The enforcement decision occurs before governed output is released to the client, within the configured runtime boundary.</p>
+    <h4>4. Commit verifiable evidence</h4>
+    <p>IL² records the relevant policy version, thresholds, measurements, control decision, sequence information, and outcome in a tamper-evident evidence chain — a hash-chained Merkle ledger in which each leaf commits to the one before it, with signing keys in an HSM or KMS and timestamps RFC 3161-anchored through a trusted timestamping authority. A reviewer can later verify the bundle offline and test whether records were altered, reordered, omitted, or presented outside the declared scope and test window.</p>
+    <h4>What the two layers do</h4>
+    <p><strong>Mathematical enforcement determines what happens.</strong> The configured measurements and thresholds determine whether the interaction continues, is flagged, is reset, or is denied.</p>
+    <p><strong>Cryptographic evidence proves what was recorded.</strong> The evidence layer allows a reviewer to verify which policy and thresholds were active, what decision was recorded, and whether the evidence remained intact.</p>
+    <p>Together, these layers provide more than a dashboard or after-the-fact audit log: they connect the runtime control decision to independently verifiable evidence.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:24px 0">
+      <span style="border:1px solid #7fa8d9;border-radius:6px;padding:8px 12px">Application</span><span>→</span>
+      <span style="border:1px solid #7fa8d9;border-radius:6px;padding:8px 12px">IL² Policy Evaluation</span><span>→</span>
+      <span style="border:1px solid #7fa8d9;border-radius:6px;padding:8px 12px">Model Endpoint</span><span>→</span>
+      <span style="border:1px solid #7fa8d9;border-radius:6px;padding:8px 12px">Response Evaluation</span><span>→</span>
+      <span style="border:1px solid #7fa8d9;border-radius:6px;padding:8px 12px">FLAG / TRIP / DENY</span><span>→</span>
+      <span style="border:1px solid #7fa8d9;border-radius:6px;padding:8px 12px">Cryptographic Evidence</span>
+    </div>
     <div class="grid">
-      <div class="card"><h3>How the governor measures drift</h3><p>As a response streams, IL² measures semantic distance to the anchor (cosine distance to the anchor embedding) and entropy from the logprobs, measured under Shannon's information theory — the entropy bound that enforces the declared drift boundary. Drift beyond it triggers FLAG (steer back toward the anchor during a grace period), TRIP (hard reset on sustained drift), or DENY (refusal, for example on a scope breach).</p></div>
-      <div class="card"><h3>The ledger</h3><p>Every decision is sealed into a hash-chained Merkle ledger: each leaf commits to the one before it, so a change anywhere in the chain breaks verification of everything after it. Signing keys live in an HSM or KMS, and timestamps are RFC 3161-anchored through a trusted timestamping authority.</p></div>
       <div class="card"><h3>Fleet agreement</h3><p>Three of five fleet nodes must agree before a checkpoint envelope is accepted (3-of-5 gossip quorum). Merkle roots are gossiped between nodes; a divergent node is quarantined and its divergent tree is preserved for review, never silently overwritten.</p></div>
       <div class="card"><h3>What the evidence package contains</h3><p>The bundle a reviewer checks offline carries the policy pack fingerprint, the model and deployment identity, the decision and override leaves, and the checkpoint roots. The offline verifier checks integrity, sequence, policy and control provenance, failure handling, and declared-boundary coverage — without the vendor's system.</p></div>
     </div>
